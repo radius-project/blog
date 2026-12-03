@@ -1,5 +1,5 @@
 ---
-date: "2026-11-01T07:00:00-07:00"
+date: "2026-12-01T07:00:00-07:00"
 title: "Radius Community Update: November 2026"
 linkTitle: "Community Update November 2026"
 author: "Radius Maintainers"
