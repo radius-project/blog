@@ -28,7 +28,7 @@ The [Radius plugin for the GitHub Copilot app](https://docs.radapp.io/edge/integ
 
 - [radius@0.5.0, November 10](https://github.com/radius-project/ai-extensions/releases/tag/radius%400.5.0), adds agent-callable Environment setup, status, and controls without requiring Canvas. Setup does not deploy your Application. The release also offers reviewed issue drafts after terminal failures and requests approval before plugin updates.
 - [radius@0.6.0, November 18](https://github.com/radius-project/ai-extensions/releases/tag/radius%400.6.0), adds deployment and monitoring without Canvas, plus recovery tied to an exact workflow run. Deployment observation handles and repair attempt IDs remain separate.
-- [radius@0.6.1, November 23](https://github.com/radius-project/ai-extensions/releases/tag/radius%400.6.1), fixes model-generation handoffs and pins pull request graph comparisons to commits pushed to GitHub. Uncommitted edits and unpushed commits are not included in those comparisons.
+- [radius@0.6.1, November 23](https://github.com/radius-project/ai-extensions/releases/tag/radius%400.6.1), fixes model-generation handoffs and pins pull request graph comparisons to commits pushed to GitHub. Local changes are not included until committed and pushed.
 
 ## Upcoming features
 
