@@ -12,7 +12,7 @@ November brings Radius plugin releases and community highlights from KubeCon and
 
 ## Releases
 
-There is no new core Radius release in November; [v0.62.0](https://github.com/radius-project/radius/releases/tag/v0.62.0), released October 27, remains the latest stable version at month-end. The Radius plugin releases below are available separately.
+There is no new core Radius release in November; [v0.62.0](https://github.com/radius-project/radius/releases/tag/v0.62.0), released October 27, remains the latest stable version at month-end. The Radius GitHub Copilot app plugin releases below are available separately.
 
 ## Recipes and Resource Types
 
