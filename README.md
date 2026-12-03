@@ -15,7 +15,7 @@ The Hugo project lives at the repository root. Post sources and images are in [c
 
 ## Environment setup
 
-Clone the repository and run `npm ci` from its root. The npm dependencies include Hugo Extended. Hugo fetches the Docsy theme via [Hugo Modules](https://gohugo.io/hugo-modules/) on the first build; no Git submodules are required.
+Clone the repository and run `npm ci` from its root. The npm dependencies include Hugo Extended and Dart Sass. Hugo fetches the Docsy theme via [Hugo Modules](https://gohugo.io/hugo-modules/) on the first build; no Git submodules are required.
 
 ## Run local server
 
