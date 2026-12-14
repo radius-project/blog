@@ -95,10 +95,9 @@ deploys the application to the cluster.
 {{< image src="images/deployment-in-progress.png" alt="The Deployed view while the deployment runs, with some resources already deployed" width="100%" >}}
 
 The graph refreshes as the deployment runs, and each resource gets a check mark once it
-is deployed. You can also open the workflow run on GitHub for the full log. Our
-first deployment took about fifteen minutes from start to finish: the workflow prepares
-the environment, builds the container images, creates the PostgreSQL server and the
-Redis cache, and then starts the containers.
+is deployed. You can also open the workflow run on GitHub for the full log. Along the
+way, the workflow prepares the environment, builds the container images, creates the
+PostgreSQL server and the Redis cache, and then starts the containers.
 
 ## The deployed application
 
