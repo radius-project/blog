@@ -37,7 +37,7 @@ That same model is what Radius plans and deploys. There is no separate deploymen
 manifest to keep in step with the graph: if the graph shows a connection, the
 deployment creates it.
 
-{{< image src="images/modeled-graph.png" alt="TODO: the Modeled view of Online Boutique, including orderhistoryservice and postgres" width="100%" >}}
+{{< image src="images/modeled-graph.png" alt="The Modeled view of Online Boutique, including orderhistoryservice and postgres" width="100%" >}}
 
 ## Setting up an environment
 
@@ -55,7 +55,7 @@ through three things:
 - **Infrastructure.** You pick the resource group, the AKS cluster, and the Kubernetes
   namespace for the application.
 
-{{< image src="images/environment-creation.png" alt="TODO: Radius Canvas showing the progress of environment creation" width="100%" >}}
+{{< image src="images/environment-creation.png" alt="Radius Canvas showing the demo environment configured and its credentials verified" width="100%" >}}
 
 Radius also adds the GitHub Actions workflows that deploy the application to the
 repository. They are ordinary files in `.github/workflows`, so you can read them, review
@@ -70,12 +70,16 @@ Once the environment is ready, select **Plan deployment** to open the **Planned*
 It shows what Radius will deploy to this environment for each part of the model, before
 anything changes in the cloud.
 
-{{< image src="images/planned-graph.png" alt="TODO: the Planned view for Online Boutique in the demo environment" width="100%" >}}
+{{< image src="images/planned-graph.png" alt="The Planned view for Online Boutique in the demo environment" width="100%" >}}
 
-The plan is a good place to look at the new parts from day two with fresh eyes.
-TODO(trial): describe what the Planned view shows for `postgres` and
-`postgres-client-credentials` (the resource type, and what will be created for them in
-this environment), and anything else worth calling out for `orderhistoryservice`.
+The plan is a good place to look at the new parts from day two with fresh eyes. Every
+container, including `orderhistoryservice`, will run on the Azure Kubernetes Service
+cluster, and `redis` will be an Azure Cache for Redis Enterprise instance. The `postgres`
+node still shows its Radius resource type, `Radius.Data/postgreSqlDatabases`. Which Azure
+resource backs it is decided by the recipe registered in the environment, and in this
+environment that is an Azure Database for PostgreSQL flexible server. The
+`postgres-client-credentials` secret holds the connection details that
+`orderhistoryservice` reads.
 
 Selecting a resource shows its Radius resource type and connections, with links to
 **View source code** and **View app definition**. Reviewing the plan doesn't deploy or
@@ -83,22 +87,28 @@ change any cloud resources, so it is safe to look around.
 
 ## Deploying
 
-When the plan looks right, select **Deploy Application**. Radius Canvas opens the
-**Deployments** view and starts the deployment workflow in GitHub Actions. The workflow
+When the plan looks right, select **Deploy Application**. Radius Canvas starts the
+deployment workflow in GitHub Actions and shows its progress in the **Deployed** view. The workflow
 builds the container images, provisions the infrastructure the application needs, and
 deploys the application to the cluster.
 
-{{< image src="images/deployment-in-progress.png" alt="TODO: the Deployments view while the deployment runs" width="100%" >}}
+{{< image src="images/deployment-in-progress.png" alt="The Deployed view while the deployment runs, with some resources already deployed" width="100%" >}}
 
-You can follow progress in the view, or open the workflow run on GitHub for the full log.
-TODO(trial): how long the deployment took, and anything notable that happened.
+The graph refreshes as the deployment runs, and each resource gets a check mark once it
+is deployed. You can also open the workflow run on GitHub for the full log. Our
+first deployment took about fifteen minutes from start to finish: the workflow prepares
+the environment, builds the container images, creates the PostgreSQL server and the
+Redis cache, and then starts the containers.
 
 ## The deployed application
 
 When the deployment completes, the **Deployed** view of the graph shows the application
-and its resources as they are running in the environment.
+and its resources as they are running in the environment. The nodes now show what was
+actually created: Kubernetes deployments for the containers, and an Azure Database for
+PostgreSQL flexible server for `postgres`. Selecting a node's name takes you to that
+resource in the Azure portal.
 
-{{< image src="images/deployed-graph.png" alt="TODO: the Deployed view of Online Boutique" width="100%" >}}
+{{< image src="images/deployed-graph.png" alt="The Deployed view of Online Boutique, with every resource deployed" width="100%" >}}
 
 To try it out, ask Copilot:
 
@@ -108,7 +118,7 @@ Copilot sets up port forwarding and gives you a URL. Open it, place an order, an
 open the **Orders** page. The order you just placed is there: the feature we reviewed on
 day two, now running in the cloud.
 
-{{< image src="images/order-history.png" alt="TODO: the Orders page of the deployed Online Boutique, showing a recent order" width="100%" >}}
+{{< image src="images/order-history.png" alt="The Orders page of the deployed Online Boutique, showing a recent order" width="100%" >}}
 
 ## A few things to keep in mind
 
@@ -116,8 +126,12 @@ day two, now running in the cloud.
 delete resources that you remove from the model. If you remove something, delete it in
 Azure yourself.
 
+**Check your Azure region.** Not every Azure service is available in every region for
+every subscription. If a deployment fails because a service isn't offered where your
+resource group is, use a resource group in a region where it is.
+
 **Cleaning up is part of the flow.** When you are done, select **Delete Deployment** in
-the **Deployments** view. Radius deletes the application and the infrastructure it
+the **Deployed** view. Radius deletes the application and the infrastructure it
 owns. It doesn't delete the AKS cluster or the resource group.
 
 **Azure is the first cloud.** The preview deploys containerized applications to Azure.
