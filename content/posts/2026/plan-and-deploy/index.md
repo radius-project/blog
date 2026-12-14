@@ -120,23 +120,6 @@ day two, now running in the cloud.
 
 {{< image src="images/order-history.png" alt="The Orders page of the deployed Online Boutique, showing a recent order" width="100%" >}}
 
-## A few things to keep in mind
-
-**Deployments are incremental.** Redeploying adds and updates resources, but it doesn't
-delete resources that you remove from the model. If you remove something, delete it in
-Azure yourself.
-
-**Check your Azure region.** Not every Azure service is available in every region for
-every subscription. If a deployment fails because a service isn't offered where your
-resource group is, use a resource group in a region where it is.
-
-**Cleaning up is part of the flow.** When you are done, select **Delete Deployment** in
-the **Deployed** view. Radius deletes the application and the infrastructure it
-owns. It doesn't delete the AKS cluster or the resource group.
-
-**Azure is the first cloud.** The preview deploys containerized applications to Azure.
-Support for AWS is coming soon.
-
 ## See it in action
 
 {{< youtube TODO >}}
