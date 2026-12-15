@@ -10,7 +10,7 @@ As 2026 wraps up, we want to pause and look back on the year we spent building [
 
 {{< image src="images/thank-you.png" alt="Avatars of people who merged pull requests to Radius in 2026, under the heading Thank you, Radius community" width="90%" >}}
 
-To everyone who wrote code, reviewed a pull request, filed an issue, improved the docs, answered a question on Discord, or simply tried Radius and told us what you thought: thank you. Radius is better because of you, and we can't wait to keep building with you in 2027.
+To everyone who wrote code, reviewed a pull request, filed an issue, improved the docs, answered a question on Discord, or tried Radius and told us what you thought: thank you. Radius is better because of you, and we look forward to building with you in 2027.
 
 Here is a recap of the major milestones from 2026.
 
@@ -20,7 +20,7 @@ When Radius started, it shipped with a fixed list of resources, and Radius decid
 
 In 2026, that changed. Radius is now fully extensible: your organization decides what an Application can be made of, and how each piece gets built. Every resource, even the Container that runs your code, is now a Resource Type that you can use as is, customize, or define yourself.
 
-Here is what that means day to day:
+Here is what that means in practice:
 
 - **For developers.** You ask for a Container, a PostgreSQL database, or a Secret, and connect them. You don't need to know which cloud service sits behind each one.
 - **For platform teams.** A Recipe, written in the Bicep or Terraform you already use, decides how each Resource Type turns into real infrastructure, with your security, networking, and cost rules built in. You can even use an existing module as a Recipe.
@@ -54,7 +54,7 @@ As AI helps write more of the code, understanding how an application fits togeth
 From there, Canvas follows your Application through its whole lifecycle:
 
 - **Application graph.** Explore the graph, select any service, and jump straight to its source code or its definition. It is a quick way to get to know an unfamiliar repository.
-- **Graph diff for pull requests.** The graph diff shows exactly which services and resources a pull request adds or changes, so you can review AI-generated changes at the level of the architecture, not just the lines of code.
+- **Graph diff for pull requests.** The graph diff shows which services and resources a pull request adds or changes, so you can review AI-generated changes at the level of the architecture, not just the lines of code.
 - **Environment setup.** Create and verify a cloud Environment on Azure from Canvas (AWS coming soon), without switching tools.
 - **Deployment.** Canvas provisions the infrastructure and deploys the Application through a generated GitHub Actions workflow, and shows live progress as each resource comes up.
 
@@ -89,7 +89,7 @@ The team is already hard at work on what comes next. Here are a few of the big i
 - **Role-based access control.** Today, access to Radius depends on access to the Kubernetes cluster. Built-in RBAC will add role-based access to Resource Groups, with ready-made roles and a dry-run mode that shows what would be blocked before you turn enforcement on. Follow along in [roadmap#27](https://github.com/radius-project/roadmap/issues/27).
 - **GitOps with Argo CD.** Commit your Radius Application to Git and let Argo CD deploy it and keep it in sync, across its full lifecycle. Follow along in [roadmap#46](https://github.com/radius-project/roadmap/issues/46).
 - **Azure Container Apps.** A new Recipe pack will let you run the same Application on Azure Container Apps, alongside Kubernetes and Azure Container Instances. Follow along in [roadmap#53](https://github.com/radius-project/roadmap/issues/53).
-- **AWS in Radius Canvas.** Set up an AWS Environment and deploy to Amazon EKS right from the GitHub Copilot app. Follow along in [ai-extensions#1103](https://github.com/radius-project/ai-extensions/issues/1103).
+- **AWS in Radius Canvas.** Set up an AWS Environment and deploy to Amazon EKS from the GitHub Copilot app. Follow along in [ai-extensions#1103](https://github.com/radius-project/ai-extensions/issues/1103).
 
 Want a say in what we build? Vote and comment on the [Radius roadmap](https://aka.ms/radius-roadmap).
 
