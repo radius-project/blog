@@ -58,8 +58,6 @@ From there, Canvas follows your application through its whole life:
 - **Environment setup.** Create and verify a cloud Environment on Azure from Canvas, without switching tools.
 - **Deployment.** Canvas provisions the infrastructure and deploys the application through a generated GitHub Actions workflow, and shows live progress as each resource comes up.
 
-{{< image src="images/canvas-graph-diff.png" alt="The graph diff in Radius Canvas, with new resources in green and modified services in yellow" width="90%" >}}
-
 The `radius` plugin shipped 13 releases between September and December. Each one smoothed a rough edge, from clearer error messages to deploying and checking on your application straight from chat. To see Canvas in action, follow the application graph blog series, starting with [Day One in an Unknown Repo](https://blog.radapp.io/posts/2026/09/30/day-one-in-an-unknown-repo/) and [Day Two: Reviewing AI-Generated Changes](https://blog.radapp.io/posts/2026/10/19/day-two-reviewing-ai-generated-changes/). Canvas is in preview, so try the [how-to guide](https://docs.radapp.io/integrations/github-copilot-app/canvas-extension/) and [tell us what you think](https://github.com/radius-project/ai-extensions/issues/new/choose).
 
 ## Other highlights
